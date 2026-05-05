@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "DevCloud Universe"
+version = "1.0.0"
+id = "artifacts/devcloud"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24939
+
+[services.development]
+run = "pnpm --filter @workspace/devcloud run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/devcloud", "run", "build" ]
+publicDir = "artifacts/devcloud/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24939"
+BASE_PATH = "/"
